@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+/data/raw/*
+!/data/raw/.gitkeep
+/data/reference/*
+!/data/reference/.gitkeep
+/data/calibration/*
+!/data/calibration/.gitkeep
+/data/evaluation/*
+!/data/evaluation/.gitkeep
+/data/altered/*
+!/data/altered/.gitkeep
+/results/*
+!/results/.gitkeep
+!/results/inspection.json

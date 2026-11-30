@@ -1,0 +1,52 @@
+{
+  "input_path": "data\\raw\\Dimuon_DoubleMu.csv",
+  "size_bytes": 13935840,
+  "sha256": "58caa45c580f8bcf4b457281c8525a56de0e0b8eb0e0b29e86a9b655a8e64d35",
+  "row_count": 100000,
+  "column_names": [
+    "Run",
+    "Event",
+    "type1",
+    "E1",
+    "px1",
+    "py1",
+    "pz1",
+    "pt1",
+    "eta1",
+    "phi1",
+    "Q1",
+    "type2",
+    "E2",
+    "px2",
+    "py2",
+    "pz2",
+    "pt2",
+    "eta2",
+    "phi2",
+    "Q2",
+    "M"
+  ],
+  "missing_identifier_rows": 0,
+  "duplicate_run_event_rows": 0,
+  "columns": {
+    "M": {
+      "missing": 0,
+      "invalid_numeric": 0,
+      "nonfinite": 0,
+      "negative": 0
+    },
+    "pt1": {
+      "missing": 0,
+      "invalid_numeric": 0,
+      "nonfinite": 0,
+      "negative": 0
+    },
+    "pt2": {
+      "missing": 0,
+      "invalid_numeric": 0,
+      "nonfinite": 0,
+      "negative": 0
+    }
+  },
+  "interpretation": "Repeated Run+Event keys may require domain review; this count alone does not establish a detector fault."
+}
