@@ -1,0 +1,11 @@
+services:
+  app:
+    build:
+      context: .
+    volumes:
+      - ./data/raw:/app/data/raw:ro
+      - ./data/reference:/app/data/reference
+      - ./data/calibration:/app/data/calibration
+      - ./data/evaluation:/app/data/evaluation
+      - ./data/altered:/app/data/altered
+      - ./results:/app/results

@@ -9,7 +9,32 @@ An educational, local Python prototype for inspecting quality in the CMS Run2011
 - CERN identifies this educational dataset as CC0 1.0; it is not suitable for a full physics analysis. CERN and CMS do not endorse work produced using the data.
 - Original file and generated data are ignored by Git: download the file to `data/raw/Dimuon_DoubleMu.csv`. The local copy is never modified by the validator. Source details and the downloaded file's hash are in [data provenance](docs/data_provenance.md).
 
-## Run
+## Run with Docker Compose
+
+Install and start Docker Desktop (or Docker Engine with the Compose plugin). The image pins Python 3.12.10 and its base-image digest. The current prototype has no external Python dependencies; when adding libraries, pin their versions as well.
+
+Download the [official CSV](https://opendata.cern.ch/record/545/files/Dimuon_DoubleMu.csv) to `data/raw/Dimuon_DoubleMu.csv` before running. For example, from the repository root in PowerShell or a Unix shell:
+
+```shell
+curl -fL -o data/raw/Dimuon_DoubleMu.csv https://opendata.cern.ch/record/545/files/Dimuon_DoubleMu.csv
+```
+
+In Windows PowerShell, if `curl` is an alias for `Invoke-WebRequest`, use `curl.exe` in that command instead. Then run:
+
+```shell
+docker compose run --build --rm app
+docker compose run --rm --entrypoint python app -m unittest discover -s tests -v
+```
+
+The first command writes `results/docker-inspection.json`; the second runs the automated tests. The raw directory is mounted read-only, while the other data directories and `results/` are writable and persist on the host. To inspect another CSV in `data/raw/`, override the default command:
+
+```shell
+docker compose run --rm app data/raw/other.csv --output results/other-inspection.json
+```
+
+The source code is copied into the image at build time. Rebuild with `--build` after changing it. The first build requires an internet connection to fetch the pinned image. The official CSV is not packaged in the image or repository and must be downloaded separately.
+
+## Run with local Python
 
 Use Python 3.10 or newer. The current prototype uses only the Python standard library. In Windows PowerShell, from the repository root:
 
@@ -23,6 +48,7 @@ On macOS/Linux use `PYTHONPATH=src python3 -m cms_datadrift data/raw/Dimuon_Doub
 
 ## Project layout
 
+- `Dockerfile`, `compose.yaml`: reproducible container and its execution configuration.
 - `src/cms_datadrift/`: source code for the command-line validator.
 - `tests/`: automated tests for the initial validator.
 - `data/raw/`: local original CSV, excluded from Git.
