@@ -9,6 +9,9 @@ ENV PYTHONPATH=/app/src \
 # The current prototype has no third-party runtime dependencies.
 COPY src/ /app/src/
 COPY tests/ /app/tests/
+COPY config/ /app/config/
+COPY requirements.txt /app/requirements.txt
+RUN python -m pip install --no-cache-dir -r /app/requirements.txt
 
 ENTRYPOINT ["python", "-m", "cms_datadrift"]
-CMD ["data/raw/Dimuon_DoubleMu.csv", "--output", "results/docker-inspection.json"]
+CMD ["run", "--input", "data/raw/Dimuon_DoubleMu.csv", "--config", "config/experiment.json", "--output-dir", "results/final"]

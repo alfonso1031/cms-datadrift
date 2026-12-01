@@ -1,0 +1,11 @@
+{
+  "seed": 2027,
+  "split_fractions": {
+    "reference": 0.4,
+    "calibration": 0.3,
+    "evaluation": 0.3
+  },
+  "batch_size": 2000,
+  "sample_size": 1600,
+  "variables": ["M", "pt1"]
+}

@@ -3,6 +3,7 @@ services:
     build:
       context: .
     volumes:
+      - ./config:/app/config:ro
       - ./data/raw:/app/data/raw:ro
       - ./data/reference:/app/data/reference
       - ./data/calibration:/app/data/calibration

@@ -1,0 +1,267 @@
+{
+  "overall": {
+    "rules": {
+      "TP": 8,
+      "FP": 0,
+      "TN": 15,
+      "FN": 4,
+      "precision": 1.0,
+      "sensitivity": 0.6666666666666666,
+      "false_alarm_rate": 0.0,
+      "evaluated": 27,
+      "unavailable": 0
+    },
+    "statistical": {
+      "TP": 3,
+      "FP": 1,
+      "TN": 14,
+      "FN": 9,
+      "precision": 0.75,
+      "sensitivity": 0.25,
+      "false_alarm_rate": 0.06666666666666667,
+      "evaluated": 27,
+      "unavailable": 0
+    },
+    "combined": {
+      "TP": 10,
+      "FP": 1,
+      "TN": 14,
+      "FN": 2,
+      "precision": 0.9090909090909091,
+      "sensitivity": 0.8333333333333334,
+      "false_alarm_rate": 0.06666666666666667,
+      "evaluated": 27,
+      "unavailable": 0
+    }
+  },
+  "by_scenario": {
+    "duplicate_0.1": {
+      "case_count": 2,
+      "methods": {
+        "rules": {
+          "TP": 2,
+          "FP": 0,
+          "TN": 0,
+          "FN": 0,
+          "precision": 1.0,
+          "sensitivity": 1.0,
+          "false_alarm_rate": null,
+          "evaluated": 2,
+          "unavailable": 0
+        },
+        "statistical": {
+          "TP": 1,
+          "FP": 0,
+          "TN": 0,
+          "FN": 1,
+          "precision": 1.0,
+          "sensitivity": 0.5,
+          "false_alarm_rate": null,
+          "evaluated": 2,
+          "unavailable": 0
+        },
+        "combined": {
+          "TP": 2,
+          "FP": 0,
+          "TN": 0,
+          "FN": 0,
+          "precision": 1.0,
+          "sensitivity": 1.0,
+          "false_alarm_rate": null,
+          "evaluated": 2,
+          "unavailable": 0
+        }
+      }
+    },
+    "duplicate_0.25": {
+      "case_count": 2,
+      "methods": {
+        "rules": {
+          "TP": 2,
+          "FP": 0,
+          "TN": 0,
+          "FN": 0,
+          "precision": 1.0,
+          "sensitivity": 1.0,
+          "false_alarm_rate": null,
+          "evaluated": 2,
+          "unavailable": 0
+        },
+        "statistical": {
+          "TP": 0,
+          "FP": 0,
+          "TN": 0,
+          "FN": 2,
+          "precision": null,
+          "sensitivity": 0.0,
+          "false_alarm_rate": null,
+          "evaluated": 2,
+          "unavailable": 0
+        },
+        "combined": {
+          "TP": 2,
+          "FP": 0,
+          "TN": 0,
+          "FN": 0,
+          "precision": 1.0,
+          "sensitivity": 1.0,
+          "false_alarm_rate": null,
+          "evaluated": 2,
+          "unavailable": 0
+        }
+      }
+    },
+    "mass_shift_0.2": {
+      "case_count": 2,
+      "methods": {
+        "rules": {
+          "TP": 0,
+          "FP": 0,
+          "TN": 0,
+          "FN": 2,
+          "precision": null,
+          "sensitivity": 0.0,
+          "false_alarm_rate": null,
+          "evaluated": 2,
+          "unavailable": 0
+        },
+        "statistical": {
+          "TP": 0,
+          "FP": 0,
+          "TN": 0,
+          "FN": 2,
+          "precision": null,
+          "sensitivity": 0.0,
+          "false_alarm_rate": null,
+          "evaluated": 2,
+          "unavailable": 0
+        },
+        "combined": {
+          "TP": 0,
+          "FP": 0,
+          "TN": 0,
+          "FN": 2,
+          "precision": null,
+          "sensitivity": 0.0,
+          "false_alarm_rate": null,
+          "evaluated": 2,
+          "unavailable": 0
+        }
+      }
+    },
+    "mass_shift_0.6": {
+      "case_count": 2,
+      "methods": {
+        "rules": {
+          "TP": 0,
+          "FP": 0,
+          "TN": 0,
+          "FN": 2,
+          "precision": null,
+          "sensitivity": 0.0,
+          "false_alarm_rate": null,
+          "evaluated": 2,
+          "unavailable": 0
+        },
+        "statistical": {
+          "TP": 2,
+          "FP": 0,
+          "TN": 0,
+          "FN": 0,
+          "precision": 1.0,
+          "sensitivity": 1.0,
+          "false_alarm_rate": null,
+          "evaluated": 2,
+          "unavailable": 0
+        },
+        "combined": {
+          "TP": 2,
+          "FP": 0,
+          "TN": 0,
+          "FN": 0,
+          "precision": 1.0,
+          "sensitivity": 1.0,
+          "false_alarm_rate": null,
+          "evaluated": 2,
+          "unavailable": 0
+        }
+      }
+    },
+    "missing_0.05": {
+      "case_count": 2,
+      "methods": {
+        "rules": {
+          "TP": 2,
+          "FP": 0,
+          "TN": 0,
+          "FN": 0,
+          "precision": 1.0,
+          "sensitivity": 1.0,
+          "false_alarm_rate": null,
+          "evaluated": 2,
+          "unavailable": 0
+        },
+        "statistical": {
+          "TP": 0,
+          "FP": 0,
+          "TN": 0,
+          "FN": 2,
+          "precision": null,
+          "sensitivity": 0.0,
+          "false_alarm_rate": null,
+          "evaluated": 2,
+          "unavailable": 0
+        },
+        "combined": {
+          "TP": 2,
+          "FP": 0,
+          "TN": 0,
+          "FN": 0,
+          "precision": 1.0,
+          "sensitivity": 1.0,
+          "false_alarm_rate": null,
+          "evaluated": 2,
+          "unavailable": 0
+        }
+      }
+    },
+    "missing_0.15": {
+      "case_count": 2,
+      "methods": {
+        "rules": {
+          "TP": 2,
+          "FP": 0,
+          "TN": 0,
+          "FN": 0,
+          "precision": 1.0,
+          "sensitivity": 1.0,
+          "false_alarm_rate": null,
+          "evaluated": 2,
+          "unavailable": 0
+        },
+        "statistical": {
+          "TP": 0,
+          "FP": 0,
+          "TN": 0,
+          "FN": 2,
+          "precision": null,
+          "sensitivity": 0.0,
+          "false_alarm_rate": null,
+          "evaluated": 2,
+          "unavailable": 0
+        },
+        "combined": {
+          "TP": 2,
+          "FP": 0,
+          "TN": 0,
+          "FN": 0,
+          "precision": 1.0,
+          "sensitivity": 1.0,
+          "false_alarm_rate": null,
+          "evaluated": 2,
+          "unavailable": 0
+        }
+      }
+    }
+  }
+}

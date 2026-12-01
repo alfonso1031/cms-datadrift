@@ -1,0 +1,31 @@
+{
+  "seed": 2027,
+  "python": "3.12.10",
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  },
+  "source_sha256": "58caa45c580f8bcf4b457281c8525a56de0e0b8eb0e0b29e86a9b655a8e64d35",
+  "source_rows": 100000,
+  "partition_rows": {
+    "reference": 40000,
+    "calibration": 30000,
+    "evaluation": 30000
+  },
+  "calibration_batches": 15,
+  "evaluation_batches": 15,
+  "clean_cases": 15,
+  "altered_cases": 12,
+  "results": {
+    "case_results": "case_results.csv",
+    "metrics": "metrics.json",
+    "thresholds": "thresholds.json",
+    "splits": "splits.json",
+    "figures": [
+      "figures/distributions.png",
+      "figures/detection_metrics.png"
+    ]
+  }
+}

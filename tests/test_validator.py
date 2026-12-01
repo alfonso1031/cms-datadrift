@@ -37,6 +37,12 @@ class ValidatorTests(unittest.TestCase):
         self.assertEqual(result["columns"]["pt1"]["invalid_numeric"], 1)
         self.assertEqual(result["columns"]["pt1"]["negative"], 1)
 
+    def test_identifier_types_are_reported(self):
+        self.write_csv([["run-x", 2, 10.2, 3, 4], [1, "inf", 5, 6, 7]])
+        result = inspect_csv(self.path)
+        self.assertEqual(result["identifier_columns"]["Run"]["invalid_numeric"], 1)
+        self.assertEqual(result["identifier_columns"]["Event"]["nonfinite"], 1)
+
     def test_missing_file_empty_file_and_missing_columns_are_errors(self):
         with self.assertRaises(ValueError): inspect_csv(self.path)
         self.path.write_text("", encoding="utf-8")
