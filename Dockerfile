@@ -6,7 +6,7 @@ ENV PYTHONPATH=/app/src \
     PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1
 
-# The current prototype has no third-party runtime dependencies.
+# Install the pinned runtime dependencies.
 COPY src/ /app/src/
 COPY tests/ /app/tests/
 COPY config/ /app/config/

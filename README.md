@@ -39,4 +39,6 @@ python -m unittest discover -s tests -v
 - `data/reference/`, `calibration/`, `evaluation/`, `altered/`: generated local batches; excluded from Git.
 - `results/final/`: reproducible results. The report and data source are described in `docs/`.
 
-The source is the [CERN Open Data record 545](https://opendata.cern.ch/record/545). CERN describes it as educational and unsuitable for a full physics analysis. See [data provenance](docs/data_provenance.md), the [technical report](docs/informe_tecnico.md), its [PDF](docs/informe_tecnico.pdf) and [editable Word version](docs/informe_tecnico.docx), and the [defense deck](docs/presentacion_defensa_final.pptx).
+The source is the [CERN Open Data record 545](https://opendata.cern.ch/record/545). CERN describes it as educational and unsuitable for a full physics analysis. See [data provenance](docs/data_provenance.md), the [technical report](docs/informe_tecnico.md), its [PDF](docs/informe_tecnico.pdf), [editable Word version](docs/informe_tecnico.docx), and [defense deck](docs/presentacion_defensa_2026-12-01.pptx).
+
+The report source is Markdown. Rebuild the Word version with `python -m pip install -r requirements-report.txt` and `python scripts/build_report.py`.

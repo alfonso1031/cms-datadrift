@@ -2,8 +2,10 @@
 
 ## Control de calidad y detección de cambios en datos educativos de CMS
 
-**Informe técnico — 30 de noviembre de 2026**
-**Equipo:** cuatro estudiantes
+**Informe técnico — 1 de diciembre de 2026**
+
+**Integrantes:** Alfonso Arroyo, Kerly Chuqui y Lady Caiza
+
 **Repositorio:** https://github.com/alfonso1031/cms-datadrift
 
 ## Resumen
