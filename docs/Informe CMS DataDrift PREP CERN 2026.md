@@ -4,8 +4,6 @@
 
 **Programa de Preparación para Oportunidades CERN**
 
-**Universidad de las Fuerzas Armadas – ESPE**
-
 **Departamento de Ciencias de la Computación**
 
 **Informe técnico — 1 de diciembre de 2026**

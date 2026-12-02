@@ -113,7 +113,7 @@ def build():
     header = section.first_page_header.paragraphs[0]
     header.alignment = WD_ALIGN_PARAGRAPH.CENTER
     header.paragraph_format.space_after = Pt(0)
-    header.add_run().add_picture(str(LOGO), width=Inches(2.8))
+    header.add_run().add_picture(str(LOGO), width=Inches(4.1))
     add_footer(section.footer)
     add_footer(section.first_page_footer)
 
