@@ -16,6 +16,7 @@ from docx.shared import Inches, Pt, RGBColor
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "docs" / "Informe CMS DataDrift PREP CERN 2026.md"
 OUTPUT = ROOT / "docs" / "Informe CMS DataDrift PREP CERN 2026.docx"
+LOGO = ROOT / "docs" / "assets" / "logo_espe.png"
 
 
 def shade(cell, fill):
@@ -87,8 +88,8 @@ def add_table(document, source_lines):
     document.add_paragraph().paragraph_format.space_after = Pt(1)
 
 
-def add_footer(section):
-    paragraph = section.footer.paragraphs[0]
+def add_footer(footer):
+    paragraph = footer.paragraphs[0]
     paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
     run = paragraph.add_run("CMS DataDrift  •  ")
     run.font.size = Pt(8)
@@ -107,7 +108,14 @@ def build():
     section.bottom_margin = Inches(0.65)
     section.left_margin = Inches(0.72)
     section.right_margin = Inches(0.72)
-    add_footer(section)
+    section.different_first_page_header_footer = True
+    section.header_distance = Inches(0.2)
+    header = section.first_page_header.paragraphs[0]
+    header.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    header.paragraph_format.space_after = Pt(0)
+    header.add_run().add_picture(str(LOGO), width=Inches(2.8))
+    add_footer(section.footer)
+    add_footer(section.first_page_footer)
 
     normal = document.styles["Normal"]
     normal.font.name = "Aptos"
