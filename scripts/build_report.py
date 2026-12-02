@@ -14,8 +14,8 @@ from docx.shared import Inches, Pt, RGBColor
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "docs" / "informe_tecnico.md"
-OUTPUT = ROOT / "docs" / "informe_tecnico.docx"
+SOURCE = ROOT / "docs" / "Informe CMS DataDrift PREP CERN 2026.md"
+OUTPUT = ROOT / "docs" / "Informe CMS DataDrift PREP CERN 2026.docx"
 
 
 def shade(cell, fill):
@@ -160,7 +160,7 @@ def build():
             paragraph = document.add_paragraph()
             paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
             image_count += 1
-            paragraph.add_run().add_picture(str(image_path), width=Inches(5.9 if image_count == 1 else 4.9))
+            paragraph.add_run().add_picture(str(image_path), width=Inches(5.1 if image_count == 1 else 4.9))
             caption = document.add_paragraph()
             caption.alignment = WD_ALIGN_PARAGRAPH.CENTER
             run = caption.add_run(image.group(1))

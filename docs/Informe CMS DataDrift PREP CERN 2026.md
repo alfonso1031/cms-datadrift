@@ -2,6 +2,12 @@
 
 ## Control de calidad y detección de cambios en datos educativos de CMS
 
+**Programa de Preparación para Oportunidades CERN**
+
+**Universidad de las Fuerzas Armadas – ESPE**
+
+**Departamento de Ciencias de la Computación**
+
 **Informe técnico — 1 de diciembre de 2026**
 
 **Integrantes:** Alfonso Arroyo, Kerly Chuqui y Lady Caiza
@@ -14,7 +20,7 @@ Se construyó un programa local en Python para comprobar la calidad de un archiv
 
 ## 1. Contexto y objetivo
 
-Los experimentos de física de partículas necesitan revisar la calidad de sus datos. CMS informó el uso de un método basado en autoencoders para apoyar el monitoreo del calorímetro electromagnético ECAL durante el Run 3 [2]. Ese trabajo sirve como contexto para este proyecto, pero CMS DataDrift aborda otra tarea: revisar archivos educativos publicados y comparar controles sencillos con una medición estadística.
+La presencia de valores ausentes, registros duplicados o cambios en las distribuciones puede dificultar la interpretación de datos científicos. El problema abordado consiste en identificar estas alteraciones y medir tanto los casos que pasan desapercibidos como las alertas falsas. CMS informó el uso de autoencoders para apoyar el monitoreo del calorímetro electromagnético ECAL durante el Run 3 [2]. Este antecedente comparte el interés por la calidad de datos; el presente trabajo aplica reglas y comparaciones estadísticas a un conjunto educativo público [1].
 
 El objetivo fue implementar un flujo que pueda repetirse desde el CSV original y mostrar cuándo cada detector identifica, omite o alerta incorrectamente sobre cambios introducidos de forma controlada. “Drift” se usa aquí para describir diferencias entre lotes aleatorios; el conjunto no constituye una serie temporal del detector.
 
@@ -60,6 +66,8 @@ Se guardan por separado las decisiones de reglas, KS y combinación. La combinac
 
 ## 5. Resultados
 
+Se ejecutaron 11 pruebas automatizadas con `unittest` dentro de Docker: verifican particiones, reproducibilidad, generación de casos, detección, métricas, salidas y errores de entrada. La ejecución completa procesó el CSV de 100.000 filas y evaluó 27 casos. Las salidas detalladas están en `results/final/`.
+
 | Método | VP | FP | VN | FN | Precisión | Sensibilidad | Falsas alarmas |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Reglas | 8 | 0 | 15 | 4 | 100,0 % | 66,7 % | 0,0 % |
@@ -95,8 +103,12 @@ Se evaluaron 15 lotes limpios y dos repeticiones por escenario; las tasas descri
 
 En esta ejecución, las reglas detectaron ausencias y duplicados, KS detectó los cambios de masa mayores y la combinación logró la mayor sensibilidad, aunque omitió los cambios del 20 %. El flujo se reproduce con Docker Compose, Python 3.12.10, NumPy 2.5.5, pandas 3.1.2, SciPy 1.18.1 y Matplotlib 3.11.2. Las semillas, particiones, umbrales, resultados, métricas y figuras están en `results/final/`; los lotes se regeneran desde la fuente oficial.
 
+Python ejecuta el programa; pandas y NumPy preparan los datos; SciPy calcula KS y Matplotlib genera los gráficos. Docker y Compose fijan el entorno y guardan los resultados en el equipo. El proyecto aporta una práctica reproducible para estudiar controles de calidad y cambios de distribución sobre datos educativos.
+
 ## Referencias
 
 1. CERN Open Data Portal. *Datasets derived from the Run2011A SingleElectron, SingleMu, DoubleElectron, and DoubleMu primary datasets*, registro 545. https://opendata.cern.ch/record/545
 2. CMS Collaboration. *CMS develops new AI algorithm to detect anomalies*. CERN, 13 de noviembre de 2024. https://home.cern/cms-develops-new-ai-algorithm-detect-anomalies/
 3. SciPy. *scipy.stats.ks_2samp*. https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ks_2samp.html
+4. Python Software Foundation. *unittest — Unit testing framework*. https://docs.python.org/3/library/unittest.html
+5. Docker. *Docker Compose documentation*. https://docs.docker.com/compose/
