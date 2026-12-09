@@ -29,6 +29,37 @@ def _write_json(path, value):
     Path(path).write_text(json.dumps(value, indent=2, ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8")
 
 
+def reference_statistics(reference, source_sha256):
+    """Summarize the unaltered reference before calibrating any detector."""
+    row_count = len(reference)
+    if not row_count:
+        raise ValueError("Cannot summarize an empty reference")
+    duplicates = int(reference.duplicated(["Run", "Event"], keep="first").sum())
+    columns = {}
+    for name in ("M", "pt1", "pt2"):
+        raw = reference[name]
+        missing = int(raw.isna().sum())
+        numeric = pd.to_numeric(raw, errors="coerce")
+        invalid = int((raw.notna() & numeric.isna()).sum())
+        values = numeric.to_numpy(dtype=float)
+        finite = values[np.isfinite(values)]
+        columns[name] = {
+            "missing_count": missing, "missing_rate": missing / row_count,
+            "invalid_numeric_count": invalid,
+            "nonfinite_count": int((~np.isfinite(values) & ~np.isnan(values)).sum()),
+            "finite_count": len(finite),
+            "mean": float(np.mean(finite)) if len(finite) else None,
+            "median": float(np.median(finite)) if len(finite) else None,
+            "minimum": float(np.min(finite)) if len(finite) else None,
+            "maximum": float(np.max(finite)) if len(finite) else None,
+            "q25": float(np.quantile(finite, 0.25)) if len(finite) else None,
+            "q75": float(np.quantile(finite, 0.75)) if len(finite) else None,
+        }
+    return {"source_sha256": source_sha256, "row_count": row_count,
+            "duplicate_run_event_rows": duplicates, "duplicate_rate": duplicates / row_count,
+            "columns": columns}
+
+
 def run_experiment(csv_path, output_dir="results/current", data_dir="data", config=None):
     """Run inspection, event-safe splits, scenarios, clean calibration and evaluation."""
     config = config or {}
@@ -99,6 +130,7 @@ def run_experiment(csv_path, output_dir="results/current", data_dir="data", conf
     }
     split_path = output_dir / "splits.json"
     _write_json(split_path, split_evidence)
+    _write_json(output_dir / "reference_statistics.json", reference_statistics(reference, before))
     thresholds = calibrate_detectors(reference, [batch for _, batch in calibration_batches], seed,
                                      variables, sample_size)
     thresholds["source_sha256"] = before
@@ -142,6 +174,7 @@ def run_experiment(csv_path, output_dir="results/current", data_dir="data", conf
                "clean_cases": len(clean_cases), "altered_cases": len(altered_manifest),
                "results": {"case_results": "case_results.csv", "metrics": "metrics.json",
                            "thresholds": "thresholds.json", "splits": "splits.json",
+                           "reference_statistics": "reference_statistics.json",
                            "figures": ["figures/distributions.png", "figures/detection_metrics.png"]}}
     _write_json(output_dir / "run_summary.json", summary)
     return summary

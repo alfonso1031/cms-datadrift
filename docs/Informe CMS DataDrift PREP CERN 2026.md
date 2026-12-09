@@ -6,7 +6,7 @@
 
 **Departamento de Ciencias de la Computación**
 
-**Informe técnico — 1 de diciembre de 2026**
+**Informe técnico — 1 de diciembre de 2026, actualizado el 9 de diciembre de 2026**
 
 **Integrantes:** Alfonso Arroyo, Kerly Chuqui y Lady Caiza
 
@@ -33,6 +33,8 @@ La descarga local tiene SHA-256 `58caa45c580f8bcf4b457281c8525a56de0e0b8eb0e0b29
 ## 3. Diseño experimental
 
 El CSV se dividió por grupos completos de `Run` + `Event`, con semilla fija 2027, en 40.000 filas de referencia, 30.000 de calibración y 30.000 de evaluación. No hubo solapamiento de identificadores entre particiones. Se formaron 15 lotes de calibración y 15 lotes de evaluación, cada uno de 2.000 filas. Los lotes limpios de evaluación se conservaron como controles; 12 lotes distintos también sirvieron como origen de copias alteradas.
+
+La referencia contiene cero duplicados y cero faltantes en `M`, `pt1` y `pt2`. Su mediana de `M` es 12,40695 GeV y la de `pt1` es 6,91945 GeV. Conteos, proporciones, mínimos, máximos y cuartiles quedan registrados en `reference_statistics.json` junto al hash del origen.
 
 Cada escenario se repitió dos veces usando lotes y semillas distintos. Las etiquetas registran el lote de origen, tipo, intensidad, semilla y cantidad modificada. El generador escribe copias separadas y no cambia el original.
 
@@ -64,7 +66,7 @@ Se guardan por separado las decisiones de reglas, KS y combinación. La combinac
 
 ## 5. Resultados
 
-Se ejecutaron 11 pruebas automatizadas con `unittest` dentro de Docker: verifican particiones, reproducibilidad, generación de casos, detección, métricas, salidas y errores de entrada. La ejecución completa procesó el CSV de 100.000 filas y evaluó 27 casos. Las salidas detalladas están en `results/final/`.
+Se ejecutaron 14 pruebas automatizadas con `unittest` dentro de Docker. Comparan copias de prueba con sus lotes originales: verifican porcentajes de faltantes, duplicados y sus identificadores, que cada masa seleccionada se multiplique por 1,20 y que las demás filas no cambien. También verifican referencia, semillas, detección, umbrales, métricas y errores de entrada. La ejecución con el CSV educativo procesó 100.000 filas y evaluó 27 casos; las salidas están en `results/final/`.
 
 | Método | VP | FP | VN | FN | Precisión | Sensibilidad | Falsas alarmas |
 |---|---:|---:|---:|---:|---:|---:|---:|

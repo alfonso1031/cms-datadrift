@@ -11,7 +11,7 @@ curl.exe -fL -o data/raw/Dimuon_DoubleMu.csv https://opendata.cern.ch/record/545
 docker compose run --build --rm app
 ```
 
-The run writes metrics, per-case decisions, calibration thresholds, split manifests and two figures to `results/final/`. Generated CSV batches stay in the ignored `data/` folders. The raw folder is mounted read-only. The image pins Python 3.12.10 and the Python library versions are pinned in `requirements.txt`.
+The run writes metrics, per-case decisions, calibration thresholds, split manifests, `reference_statistics.json` and two figures to `results/final/`. Generated CSV batches are saved in the ignored `data/` folders. The raw folder is mounted read-only. The image pins Python 3.12.10 and the Python library versions are pinned in `requirements.txt`.
 
 Run the automated checks:
 

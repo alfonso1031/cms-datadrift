@@ -23,6 +23,7 @@
     "metrics": "metrics.json",
     "thresholds": "thresholds.json",
     "splits": "splits.json",
+    "reference_statistics": "reference_statistics.json",
     "figures": [
       "figures/distributions.png",
       "figures/detection_metrics.png"

@@ -1,0 +1,47 @@
+{
+  "source_sha256": "58caa45c580f8bcf4b457281c8525a56de0e0b8eb0e0b29e86a9b655a8e64d35",
+  "row_count": 40000,
+  "duplicate_run_event_rows": 0,
+  "duplicate_rate": 0.0,
+  "columns": {
+    "M": {
+      "missing_count": 0,
+      "missing_rate": 0.0,
+      "invalid_numeric_count": 0,
+      "nonfinite_count": 0,
+      "finite_count": 40000,
+      "mean": 17.7022101625,
+      "median": 12.40695,
+      "minimum": 0.3004,
+      "maximum": 270.535,
+      "q25": 4.5336,
+      "q75": 19.426925
+    },
+    "pt1": {
+      "missing_count": 0,
+      "missing_rate": 0.0,
+      "invalid_numeric_count": 0,
+      "nonfinite_count": 0,
+      "finite_count": 40000,
+      "mean": 10.012174795,
+      "median": 6.91945,
+      "minimum": 0.7723,
+      "maximum": 198.895,
+      "q25": 5.020025,
+      "q75": 10.33695
+    },
+    "pt2": {
+      "missing_count": 0,
+      "missing_rate": 0.0,
+      "invalid_numeric_count": 0,
+      "nonfinite_count": 0,
+      "finite_count": 40000,
+      "mean": 9.9822680575,
+      "median": 6.83955,
+      "minimum": 0.6979,
+      "maximum": 238.726,
+      "q25": 4.927675,
+      "q75": 10.286299999999999
+    }
+  }
+}
